@@ -88,6 +88,14 @@ export default defineConfig([
       'no-negated-condition': 'off',
       'import/named': 'off',
       'import/no-unresolved': 'off',
+      // lodash has no `exports` map, so Node only resolves its per-method modules with `.js`
+      'import/extensions': [
+        'error',
+        {
+          pattern: {js: 'never', json: 'always'},
+          pathGroupOverrides: [{pattern: 'lodash/**', action: 'ignore'}],
+        },
+      ],
       'no-unused-vars': 'off',
       'simple-import-sort/imports': 'error',
       'newline-after-var': 'error',

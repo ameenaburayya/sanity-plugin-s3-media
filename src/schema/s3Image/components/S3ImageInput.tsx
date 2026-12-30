@@ -4,9 +4,7 @@ import {type Subscription} from 'rxjs'
 import {
   type AssetFromSource,
   type AssetSourceUploader,
-  DEFAULT_STUDIO_CLIENT_OPTIONS,
   type InputProps,
-  MemberField,
   PatchEvent,
   set,
   setIfMissing,
@@ -15,6 +13,8 @@ import {
   useClient,
   useDocumentPreviewStore,
 } from 'sanity'
+import {DEFAULT_STUDIO_CLIENT_OPTIONS} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
+import {MemberField} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {isInProgressUpload, isS3ImageSource} from 'sanity-plugin-s3-media-asset-utils'
 import {S3AssetType} from 'sanity-plugin-s3-media-types'
 

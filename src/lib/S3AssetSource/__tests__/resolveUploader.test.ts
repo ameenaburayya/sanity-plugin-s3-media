@@ -1,26 +1,15 @@
 import type {FileLike, SchemaType} from 'sanity'
-import type {Mock} from 'vitest'
 
 import {resolveUploaderBySchemaType} from '../resolveUploader'
 
-type SanityTypeMock = {
-  _isType: Mock
-}
-
-const { _isType: isTypeMock } = (globalThis as {__sanityMock: SanityTypeMock}).__sanityMock
+const schemaTypeOf = (name: string, typeName: string, options?: {accept?: string}) =>
+  ({name, type: {name: typeName}, options}) as unknown as SchemaType
 
 describe('resolveUploaderBySchemaType', () => {
-  const imageSchemaType = {
-    name: 'mediaField',
-    options: {accept: 'image/png'},
-  } as unknown as SchemaType
+  const imageSchemaType = schemaTypeOf('mediaField', 's3Image', {accept: 'image/png'})
 
   it('returns the first uploader matching schema type and accept rules', () => {
     const file: FileLike = new File(['image'], 'photo.png', {type: 'image/png'})
-
-    isTypeMock.mockImplementation(
-      (_schema: unknown, schemaTypeName: string) => schemaTypeName === 's3Image',
-    )
 
     const uploader = resolveUploaderBySchemaType(imageSchemaType, file)
 
@@ -28,22 +17,24 @@ describe('resolveUploaderBySchemaType', () => {
     expect(uploader?.accept).toBe('image/*')
   })
 
+  it('matches a schema type that is itself an uploader type', () => {
+    const file: FileLike = new File(['image'], 'photo.png', {type: 'image/png'})
+
+    const uploader = resolveUploaderBySchemaType({name: 's3Image'} as unknown as SchemaType, file)
+
+    expect(uploader?.schemaTypeName).toBe('s3Image')
+  })
+
   it('returns null when schema type does not match any uploader', () => {
     const file: FileLike = new File(['image'], 'photo.png', {type: 'image/png'})
 
-    isTypeMock.mockReturnValue(false)
-
-    const uploader = resolveUploaderBySchemaType(imageSchemaType, file)
+    const uploader = resolveUploaderBySchemaType(schemaTypeOf('mediaField', 'image'), file)
 
     expect(uploader).toBeNull()
   })
 
   it('returns null when schema accepts rules reject the file', () => {
     const file: FileLike = new File(['image'], 'photo.webp', {type: 'image/webp'})
-
-    isTypeMock.mockImplementation(
-      (_schema: unknown, schemaTypeName: string) => schemaTypeName === 's3Image',
-    )
 
     const uploader = resolveUploaderBySchemaType(imageSchemaType, file)
 
@@ -53,12 +44,8 @@ describe('resolveUploaderBySchemaType', () => {
   it('falls back to empty schema accept string when schema options are missing', () => {
     const file: FileLike = new File(['archive'], 'archive.zip', {type: 'application/zip'})
 
-    isTypeMock.mockImplementation(
-      (_schema: unknown, schemaTypeName: string) => schemaTypeName === 's3File',
-    )
-
     const uploader = resolveUploaderBySchemaType(
-      {name: 'fieldWithoutOptions'} as unknown as SchemaType,
+      schemaTypeOf('fieldWithoutOptions', 's3File'),
       file,
     )
 
@@ -69,11 +56,7 @@ describe('resolveUploaderBySchemaType', () => {
   it('matches the video uploader and enforces video accept rules', () => {
     const file: FileLike = new File(['video'], 'clip.mp4', {type: 'video/mp4'})
 
-    isTypeMock.mockImplementation(
-      (_schema: unknown, schemaTypeName: string) => schemaTypeName === 's3Video',
-    )
-
-    const uploader = resolveUploaderBySchemaType({name: 'videoField'} as unknown as SchemaType, file)
+    const uploader = resolveUploaderBySchemaType(schemaTypeOf('videoField', 's3Video'), file)
 
     expect(uploader?.schemaTypeName).toBe('s3Video')
     expect(uploader?.accept).toBe('video/*')

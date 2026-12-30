@@ -3,8 +3,6 @@ import {type FC, useCallback, useEffect, useMemo, useState} from 'react'
 import {
   type AssetFromSource,
   type AssetSourceUploader,
-  DEFAULT_STUDIO_CLIENT_OPTIONS,
-  MemberField,
   PatchEvent,
   set,
   setIfMissing,
@@ -12,6 +10,8 @@ import {
   useClient,
   useDocumentPreviewStore,
 } from 'sanity'
+import {DEFAULT_STUDIO_CLIENT_OPTIONS} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
+import {MemberField} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {S3AssetType} from 'sanity-plugin-s3-media-types'
 
 import {UPLOAD_STATUS_KEY} from '../../../constants'

@@ -1,6 +1,6 @@
 import {AccessDeniedIcon, UploadIcon} from '@sanity/icons'
 import {Box, Card, type CardTone, Flex, Inline, Layer, Text, useToast} from '@sanity/ui'
-import {uniqBy} from 'lodash'
+import uniqBy from 'lodash/uniqBy.js'
 import {type FC, type ReactNode, useCallback, useMemo, useRef, useState} from 'react'
 import {type FileLike, type InputOnSelectFileFunctionProps, type SchemaType} from 'sanity'
 import {styled} from 'styled-components'

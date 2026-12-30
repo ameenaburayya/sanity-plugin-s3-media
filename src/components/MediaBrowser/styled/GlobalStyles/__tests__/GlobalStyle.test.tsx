@@ -2,6 +2,11 @@ import {render} from '@testing-library/react'
 
 import {GlobalStyle} from '../GlobalStyle'
 
+// The Node build of styled-components only writes global styles when rendering on the server
+vi.mock('styled-components', () =>
+  vi.importActual('styled-components/dist/styled-components.browser.cjs.js'),
+)
+
 describe('GlobalStyle', () => {
   it('injects media browser scrollbar and dialog overrides into the document styles', () => {
     render(

@@ -1,7 +1,7 @@
 import {Box, Button, Card, Flex, Heading, Text} from '@sanity/ui'
 import {type FC, type PropsWithChildren, useCallback} from 'react'
 import {useDispatch} from 'react-redux'
-import {useColorSchemeValue, useDocumentStore, WithReferringDocuments} from 'sanity'
+import {useColorSchemeValue} from 'sanity'
 import {isS3FileAsset, isS3ImageAsset, isS3VideoAsset} from 'sanity-plugin-s3-media-asset-utils'
 import {S3AssetType} from 'sanity-plugin-s3-media-types'
 
@@ -15,6 +15,7 @@ import {Dialog} from '../Dialog'
 import {DocumentList} from '../DocumentList'
 import {FileAssetPreview} from '../FileAssetPreview'
 import {Image} from '../Image'
+import {WithReferringDocuments} from '../WithReferringDocuments'
 
 export const DialogAssetEdit: FC<PropsWithChildren<{dialog: DialogAssetEditProps}>> = (props) => {
   const {
@@ -23,8 +24,6 @@ export const DialogAssetEdit: FC<PropsWithChildren<{dialog: DialogAssetEditProps
   } = props
 
   const scheme = useColorSchemeValue()
-
-  const documentStore = useDocumentStore()
 
   const {buildAssetUrl} = useS3MediaContext()
 
@@ -86,7 +85,7 @@ export const DialogAssetEdit: FC<PropsWithChildren<{dialog: DialogAssetEditProps
       */}
       <Flex direction={['column-reverse', 'column-reverse', 'row-reverse']}>
         <Box flex={1} marginTop={[5, 5, 0]} padding={4}>
-          <WithReferringDocuments documentStore={documentStore} id={currentAsset._id}>
+          <WithReferringDocuments id={currentAsset._id}>
             {({isLoading, referringDocuments}) => {
               const uniqueReferringDocuments = getUniqueDocuments(referringDocuments)
 

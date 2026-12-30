@@ -1,7 +1,7 @@
-import {_isType, type FileLike, type SchemaType} from 'sanity'
+import {type FileLike, type SchemaType} from 'sanity'
 
 import type {S3UploaderDefinition} from '../../types'
-import {accepts} from '../../utils'
+import {accepts, isType} from '../../utils'
 import {uploaders} from './uploaders'
 
 export function resolveUploaderBySchemaType(
@@ -11,7 +11,7 @@ export function resolveUploaderBySchemaType(
   return (
     uploaders.find((uploader) => {
       return (
-        _isType(schemaType, uploader.schemaTypeName) &&
+        isType(schemaType, uploader.schemaTypeName) &&
         accepts(file, uploader.accept) &&
         accepts(file, schemaType.options?.accept || '')
       )

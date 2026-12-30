@@ -2,10 +2,9 @@
   "compilerOptions": {
     "rootDir": ".",
     "outDir": "./dist",
-    "baseUrl": ".",
 
     "target": "esnext",
-    "jsx": "preserve",
+    "jsx": "react-jsx",
     "module": "preserve",
     "moduleResolution": "bundler",
     "esModuleInterop": true,
@@ -14,8 +13,10 @@
     "strict": true,
     "allowSyntheticDefaultImports": true,
     "paths": {
-      "sanity-plugin-s3-media-asset-utils": ["packages/asset-utils/src/index.ts"],
-      "sanity-plugin-s3-media-types": ["packages/types/src/index.ts"]
+      "sanity-plugin-s3-media-asset-utils": ["./packages/asset-utils/src/index.ts"],
+      "sanity-plugin-s3-media-types": ["./packages/types/src/index.ts"],
+      "src/*": ["./src/*"],
+      "test/*": ["./test/*"]
     },
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,

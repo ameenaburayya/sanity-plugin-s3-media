@@ -1,6 +1,7 @@
 import {ChevronDownIcon, UploadIcon} from '@sanity/icons'
 import {Menu, MenuButton, type MenuButtonProps, MenuGroup, type MenuGroupProps} from '@sanity/ui'
-import {startCase, uniqueId} from 'lodash'
+import startCase from 'lodash/startCase.js'
+import uniqueId from 'lodash/uniqueId.js'
 import {type ChangeEvent, type FC, type JSX, type MouseEvent, useCallback, useMemo} from 'react'
 
 import type {S3AssetSource} from '../../types'

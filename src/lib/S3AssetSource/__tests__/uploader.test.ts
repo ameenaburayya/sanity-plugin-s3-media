@@ -4,7 +4,6 @@ import type {
   SanityClient,
   SchemaType,
 } from 'sanity'
-import type {Mock} from 'vitest'
 
 import {type S3Client} from '../../S3Client'
 import {createS3Uploader} from '../uploader'
@@ -14,12 +13,6 @@ const uuidMock = vi.hoisted(() => vi.fn())
 vi.mock('@sanity/uuid', () => ({
   uuid: uuidMock,
 }))
-
-type SanityTypeMock = {
-  _isType: Mock
-}
-
-const {_isType: isTypeMock} = (globalThis as {__sanityMock: SanityTypeMock}).__sanityMock
 
 describe('createS3Uploader', () => {
   type MockSanityClient = Pick<SanityClient, 'observable'>
@@ -92,12 +85,6 @@ describe('createS3Uploader', () => {
 
     return {uploader: new Uploader(), deps}
   }
-
-  beforeEach(() => {
-    isTypeMock.mockImplementation(
-      (schemaType: {name?: string}, schemaTypeName: string) => schemaType?.name === schemaTypeName,
-    )
-  })
 
   it('throws when schemaType or onChange are missing', () => {
     uuidMock.mockReturnValue('file-missing')

@@ -1,4 +1,4 @@
-import {get} from 'lodash'
+import get from 'lodash/get.js'
 import {type FC, useCallback, useMemo} from 'react'
 import type {Observable} from 'rxjs'
 import {type AssetFromSource, type AssetSourceComponentAction} from 'sanity'

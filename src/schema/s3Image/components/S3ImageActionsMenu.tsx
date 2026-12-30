@@ -8,7 +8,7 @@ import {
   useGlobalKeyDown,
 } from '@sanity/ui'
 import {type FC, type ReactNode, useCallback, useEffect, useState} from 'react'
-import {ContextMenuButton} from 'sanity'
+import {ContextMenuButton} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 import {styled} from 'styled-components'
 
 const MenuActionsWrapper = styled(Inline)`

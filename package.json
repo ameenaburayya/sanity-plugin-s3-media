@@ -14,26 +14,21 @@
     "url": "https://github.com/ameenaburayya/sanity-plugin-s3-media.git"
   },
   "sideEffects": false,
-  "type": "commonjs",
+  "type": "module",
   "exports": {
     ".": {
       "source": "./src/index.ts",
-      "import": "./dist/index.mjs",
       "default": "./dist/index.js"
     },
     "./client": {
       "source": "./src/client.ts",
-      "import": "./dist/client.mjs",
       "default": "./dist/client.js"
     },
     "./package.json": "./package.json"
   },
-  "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "files": [
-    "dist",
-    "sanity.json",
-    "v2-incompatible.js"
+    "dist"
   ],
   "scripts": {
     "build": "pnpm --filter sanity-plugin-s3-media-asset-utils run build && plugin-kit verify-package --silent && pkg-utils build --strict --check --clean",
@@ -60,11 +55,10 @@
   },
   "dependencies": {
     "@reduxjs/toolkit": "^2.6.0",
-    "@sanity/client": "^7.13.2",
+    "@sanity/client": "^8.18.0",
     "@sanity/color": "^3.0.6",
     "@sanity/icons": "^3.7.0",
-    "@sanity/incompatible-plugin": "^1.0.5",
-    "@sanity/studio-secrets": "^3.0.3",
+    "@sanity/studio-secrets": "^5.1.0",
     "@sanity/ui": "^3.0.5",
     "@sanity/uuid": "^3.0.2",
     "@tanem/react-nprogress": "^5.0.55",
@@ -72,20 +66,19 @@
     "date-fns": "^4.0.0",
     "exif-component": "^1.0.1",
     "filesize": "^11.0.13",
-    "groq": "^3.0.0",
+    "groq": "^7.0.0",
     "is-hotkey": "^0.2.0",
     "lodash": "^4.17.23",
     "pluralize": "^8.0.0",
     "react-dropzone": "^11.3.1",
     "react-file-icon": "^1.6.0",
+    "react-is": "^19.2.4",
     "react-redux": "^9.2.0",
     "react-rx": "^4.2.2",
     "react-virtuoso": "^4.12.5",
     "redux": "^5.0.1",
     "redux-observable": "3.0.0-rc.2",
-    "rxjs": "^7.8.1",
-    "sanity": "^5",
-    "styled-components": "^6.3.8"
+    "rxjs": "^7.8.1"
   },
   "devDependencies": {
     "@babel/parser": "^7.29.0",
@@ -93,8 +86,8 @@
     "@commitlint/cli": "^20.4.1",
     "@commitlint/config-conventional": "^20.4.1",
     "@eslint/js": "^9.39.2",
-    "@sanity/pkg-utils": "^10.4.4",
-    "@sanity/plugin-kit": "^4.0.20",
+    "@sanity/pkg-utils": "^14.3.8",
+    "@sanity/plugin-kit": "^12.3.0",
     "@testing-library/dom": "^10.4.1",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.2",
@@ -107,9 +100,10 @@
     "@types/react-dom": "^19.0.4",
     "@types/react-file-icon": "^1.0.4",
     "@types/react-is": "^19.2.0",
-    "@typescript-eslint/eslint-plugin": "^8.54.0",
-    "@typescript-eslint/parser": "^8.54.0",
+    "@typescript-eslint/eslint-plugin": "^8.58.0",
+    "@typescript-eslint/parser": "^8.58.0",
     "@vitest/coverage-v8": "^2.1.9",
+    "babel-plugin-react-compiler": "^1.0.0",
     "eslint": "^9.39.2",
     "eslint-config-prettier": "^10.1.8",
     "eslint-config-sanity": "^7.1.4",
@@ -125,29 +119,40 @@
     "lint-staged": "^16.2.7",
     "prettier": "^3.8.1",
     "prettier-plugin-packagejson": "^3.0.0",
-    "react": "^19.2.4",
-    "react-dom": "^19.2.4",
-    "react-is": "^19.2.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "rimraf": "^3.0.2",
+    "sanity": "^7.1.0",
     "sanity-plugin-s3-media-asset-utils": "workspace:^",
     "sanity-plugin-s3-media-types": "workspace:*",
-    "typescript": "^5.9.3",
+    "styled-components": "^6.7.0",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.6",
     "vite-tsconfig-paths": "^6.1.1",
     "vitest": "^2.1.9"
   },
   "peerDependencies": {
-    "react": "^19",
-    "react-dom": "^19",
-    "react-is": "^19",
-    "sanity": "^5",
-    "styled-components": "^6.3.8"
+    "react": "^19.2.2",
+    "react-dom": "^19.2.2",
+    "sanity": "^6.27.0 || ^7.0.0",
+    "styled-components": "^6.1.15"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=22.12"
   },
   "sanityPlugin": {
     "verifyPackage": {
-      "eslintImports": false
+      "eslintImports": false,
+      "oxfmt": false,
+      "oxlint": false,
+      "sanityPackages": false
+    }
+  },
+  "publishConfig": {
+    "exports": {
+      ".": "./dist/index.js",
+      "./client": "./dist/client.js",
+      "./package.json": "./package.json"
     }
   }
 }

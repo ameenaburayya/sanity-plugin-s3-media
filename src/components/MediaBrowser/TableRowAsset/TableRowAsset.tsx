@@ -25,7 +25,7 @@ import {
   useState,
 } from 'react'
 import {useDispatch} from 'react-redux'
-import {useColorSchemeValue, WithReferringDocuments} from 'sanity'
+import {useColorSchemeValue} from 'sanity'
 import {isS3FileAsset, isS3ImageAsset, isS3VideoAsset} from 'sanity-plugin-s3-media-asset-utils'
 import {S3AssetType} from 'sanity-plugin-s3-media-types'
 import {css, styled} from 'styled-components'
@@ -38,6 +38,7 @@ import {getAssetResolution, getSchemeColor, getUniqueDocuments} from '../../../u
 import {GRID_TEMPLATE_COLUMNS} from '../constants'
 import {FileIcon} from '../FileIcon'
 import {Image} from '../Image'
+import {WithReferringDocuments} from '../WithReferringDocuments'
 
 // Duration (ms) to wait before reference counts (and associated listeners) are rendered
 const REFERENCE_COUNT_VISIBILITY_DELAY = 750

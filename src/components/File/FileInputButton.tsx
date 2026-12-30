@@ -40,7 +40,7 @@ export const FileInputButton: FC<
   FileInputButtonProps &
     Omit<HTMLProps<HTMLButtonElement>, 'as' | 'ref' | 'type' | 'value' | 'onSelect'>
 > = (props) => {
-  const {icon, id: idProp, accept, capture, multiple, onSelect, text, disabled, ...rest} = props
+  const {id: idProp, accept, capture, multiple, onSelect, disabled, ...rest} = props
   const id = `${idProp || ''}-${useId()}`
 
   const handleChange = useCallback(
@@ -53,15 +53,7 @@ export const FileInputButton: FC<
   )
 
   return (
-    <FileButton
-      {...rest}
-      space={2}
-      padding={2}
-      icon={icon}
-      text={text}
-      htmlFor={id}
-      disabled={disabled}
-    >
+    <FileButton {...rest} htmlFor={id} disabled={disabled}>
       <input
         accept={accept}
         capture={capture}

@@ -12,7 +12,7 @@ import {
 } from '@sanity/ui'
 import {filesize} from 'filesize'
 import {type FC, type ReactNode, useCallback, useEffect, useState} from 'react'
-import {ContextMenuButton} from 'sanity'
+import {ContextMenuButton} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 import {S3AssetType, type S3FileAsset, type S3VideoAsset} from 'sanity-plugin-s3-media-types'
 import {styled} from 'styled-components'
 

@@ -1,7 +1,7 @@
 import {WarningOutlineIcon} from '@sanity/icons'
 import {Text} from '@sanity/ui'
 import {type FC, memo, useCallback, useState} from 'react'
-import {LoadingBlock} from 'sanity'
+import {LoadingBlock} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver'
 import {S3AssetType} from 'sanity-plugin-s3-media-types'
 
 import {useS3MediaContext} from '../../../contexts'

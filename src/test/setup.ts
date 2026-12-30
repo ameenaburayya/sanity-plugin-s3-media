@@ -140,7 +140,6 @@ const observableFetchMock = vi.hoisted(() => {
 type SanityMock = {
   set: ReturnType<typeof vi.fn>
   unset: ReturnType<typeof vi.fn>
-  _isType: ReturnType<typeof vi.fn>
   definePlugin: ReturnType<typeof vi.fn>
 }
 
@@ -152,10 +151,6 @@ const setMock = vi.fn((value: unknown, path: string[]) => ({
 
 const unsetMock = vi.fn((path: string[]) => ({type: 'unset', path}))
 
-const isTypeMock = vi.fn((_schemaType: {name?: string}, schemaTypeName: string) =>
-  _schemaType?.name === schemaTypeName,
-)
-
 const definePluginMock = vi.fn((factory: (prev: Record<string, unknown>) => Record<string, unknown>) => factory)
 
 declare global {
@@ -165,7 +160,6 @@ declare global {
 ;(globalThis as {__sanityMock?: SanityMock}).__sanityMock = {
   set: setMock,
   unset: unsetMock,
-  _isType: isTypeMock,
   definePlugin: definePluginMock,
 }
 
@@ -174,22 +168,13 @@ const resetSanityMocks = () => {
     .mockReset()
     .mockImplementation((value: unknown, path: string[]) => ({type: 'set', value, path}))
   unsetMock.mockReset().mockImplementation((path: string[]) => ({type: 'unset', path}))
-  isTypeMock
-    .mockReset()
-    .mockImplementation((_schemaType: {name?: string}, schemaTypeName: string) =>
-      _schemaType?.name === schemaTypeName,
-    )
   definePluginMock.mockReset().mockImplementation(<T>(factory: T) => factory)
 }
 
-vi.mock('sanity', async () => {
-  const actual = await vi.importActual<Record<string, object>>('sanity')
-  const {of} = await import('rxjs')
-  const subscription = {
-    subscribe: () => ({
-      unsubscribe: () => undefined,
-    }),
-  }
+vi.mock('sanity/_dangerously_use_private_internals_that_do_not_follow_semver', async () => {
+  const actual = await vi.importActual<Record<string, object>>(
+    'sanity/_dangerously_use_private_internals_that_do_not_follow_semver',
+  )
 
   const ContextMenuButton = React.forwardRef<
     HTMLButtonElement,
@@ -203,6 +188,17 @@ vi.mock('sanity', async () => {
   )
 
   ContextMenuButton.displayName = 'ContextMenuButton'
+
+  return {
+    ...actual,
+    ContextMenuButton,
+  }
+})
+
+vi.mock('sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy', async () => {
+  const actual = await vi.importActual<Record<string, object>>(
+    'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy',
+  )
 
   const MemberField = (props: {
     renderInput?: (input: {
@@ -225,32 +221,26 @@ vi.mock('sanity', async () => {
 
   return {
     ...actual,
-    ContextMenuButton,
     MemberField,
+    Preview: ({value}: {value?: {title?: string; _id?: string; _type?: string}}) =>
+      React.createElement('div', null, value?.title || value?._id || value?._type || 'preview'),
+  }
+})
+
+vi.mock('sanity', async () => {
+  const actual = await vi.importActual<Record<string, object>>('sanity')
+  const {of} = await import('rxjs')
+  const subscription = {
+    subscribe: () => ({
+      unsubscribe: () => undefined,
+    }),
+  }
+
+  return {
+    ...actual,
     definePlugin: definePluginMock,
     set: setMock,
     unset: unsetMock,
-    _isType: isTypeMock,
-    Preview: ({value}: {value?: {title?: string; _id?: string; _type?: string}}) =>
-      React.createElement('div', null, value?.title || value?._id || value?._type || 'preview'),
-    WithReferringDocuments: ({
-      children,
-    }: {
-      children:
-        | React.ReactNode
-        | ((
-            props: {
-              isLoading: boolean
-              referringDocuments: {_id: string; _type: string; title: string}[]
-            },
-          ) => React.ReactNode)
-    }) =>
-      typeof children === 'function'
-        ? children({
-            isLoading: false,
-            referringDocuments: [{_id: 'doc-1', _type: 'post', title: 'Doc'}],
-          })
-        : children,
     useClient: () => ({
       fetch: async () => [],
       listen: () => subscription,
@@ -271,8 +261,11 @@ vi.mock('sanity', async () => {
     }),
     useColorSchemeValue: () => 'light',
     useDocumentPreviewStore: () => ({}),
-    useDocumentStore: () => ({}),
     useFormValue: () => ({_id: 'doc-1', _type: 'post'}),
+    useReferringDocuments: () => ({
+      isLoading: false,
+      referringDocuments: [{_id: 'doc-1', _type: 'post', title: 'Doc'}],
+    }),
     useSchema: () => ({
       get: () => ({name: 'post'}),
     }),

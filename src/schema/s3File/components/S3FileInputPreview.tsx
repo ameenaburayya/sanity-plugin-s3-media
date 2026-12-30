@@ -1,5 +1,6 @@
 import {ImageIcon, SearchIcon, UploadIcon} from '@sanity/icons'
-import {get, startCase} from 'lodash'
+import get from 'lodash/get.js'
+import startCase from 'lodash/startCase.js'
 import {type FC, type MouseEvent, type ReactNode, useCallback, useMemo, useState} from 'react'
 import type {Observable} from 'rxjs'
 import {S3AssetType, type S3FileAsset, type S3VideoAsset} from 'sanity-plugin-s3-media-types'

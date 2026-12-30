@@ -1,6 +1,6 @@
 import {ChevronDownIcon, ImageIcon, SearchIcon} from '@sanity/icons'
 import {Menu, MenuButton} from '@sanity/ui'
-import {startCase} from 'lodash'
+import startCase from 'lodash/startCase.js'
 import {type FC, useCallback} from 'react'
 
 import type {S3AssetSource} from '../../types'

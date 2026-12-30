@@ -1,6 +1,6 @@
 import {type SanityClient} from '@sanity/client'
 import {uuid} from '@sanity/uuid'
-import {get} from 'lodash'
+import get from 'lodash/get.js'
 import {type Subscription} from 'rxjs'
 import {
   type AssetSourceUploader,

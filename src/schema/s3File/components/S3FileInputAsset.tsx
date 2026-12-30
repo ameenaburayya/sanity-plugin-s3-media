@@ -1,7 +1,7 @@
 import {Box, Card} from '@sanity/ui'
 import {type FC, type FocusEvent, useCallback, useMemo} from 'react'
 import type {Observable} from 'rxjs'
-import {ChangeIndicator} from 'sanity'
+import {ChangeIndicator} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 import {isS3FileSource, isS3VideoSource} from 'sanity-plugin-s3-media-asset-utils'
 import {
   S3AssetType,

@@ -3,7 +3,7 @@ import {LayerProvider, studioTheme, ThemeProvider, ToastProvider} from '@sanity/
 import {render, type RenderOptions, type RenderResult} from '@testing-library/react'
 import {type FC, type PropsWithChildren, type ReactElement} from 'react'
 import {Provider} from 'react-redux'
-import {ChangeIndicatorsTracker} from 'sanity'
+import {ChangeIndicatorsTracker} from 'sanity/_dangerously_use_private_internals_that_do_not_follow_semver/lazy'
 
 import {
   AssetBrowserDispatchProvider,

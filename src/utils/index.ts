@@ -1,6 +1,7 @@
 export * from './accepts'
 export * from './file'
 export * from './imageUrlToBlob'
+export * from './isType'
 export * from './mediaBrowser'
 export * from './observe'
 export * from './upload'

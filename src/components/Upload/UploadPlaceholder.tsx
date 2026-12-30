@@ -6,7 +6,7 @@ import {
   UploadIcon,
 } from '@sanity/icons'
 import {Flex, Text, useElementSize} from '@sanity/ui'
-import {get} from 'lodash'
+import get from 'lodash/get.js'
 import {type FC, type ReactNode, useCallback, useMemo, useState} from 'react'
 import {type SchemaType} from 'sanity'
 import {S3AssetType} from 'sanity-plugin-s3-media-types'

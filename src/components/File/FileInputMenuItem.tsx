@@ -1,5 +1,10 @@
-import {type MenuItemProps} from '@sanity/ui'
-import React, {type ChangeEvent, type FC, type HTMLProps, useCallback, useId} from 'react'
+import React, {
+  type ChangeEvent,
+  type ComponentPropsWithoutRef,
+  type FC,
+  useCallback,
+  useId,
+} from 'react'
 import {styled} from 'styled-components'
 
 import {MenuItem} from '../UI'
@@ -25,7 +30,7 @@ const FileMenuItem = styled(MenuItem)`
   }
 `
 
-type FileInputMenuItemProps = Omit<MenuItemProps, 'onSelect'> & {
+type FileInputMenuItemProps = Omit<ComponentPropsWithoutRef<typeof MenuItem>, 'onSelect'> & {
   accept?: string
   capture?: 'user' | 'environment'
   multiple?: boolean
@@ -33,10 +38,7 @@ type FileInputMenuItemProps = Omit<MenuItemProps, 'onSelect'> & {
   disabled?: boolean
 }
 
-export const FileInputMenuItem: FC<
-  FileInputMenuItemProps &
-    Omit<HTMLProps<HTMLButtonElement>, 'as' | 'ref' | 'type' | 'value' | 'onSelect'>
-> = (props) => {
+export const FileInputMenuItem: FC<FileInputMenuItemProps> = (props) => {
   const {icon, id: idProp, accept, capture, multiple, onSelect, text, disabled, ...rest} = props
 
   const id = `${idProp || ''}-${useId()}`

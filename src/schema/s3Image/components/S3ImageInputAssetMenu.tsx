@@ -1,5 +1,6 @@
 import {ImageIcon, SearchIcon, UploadIcon} from '@sanity/icons'
-import {get, startCase} from 'lodash'
+import get from 'lodash/get.js'
+import startCase from 'lodash/startCase.js'
 import {type FC, type ReactNode, useCallback, useMemo} from 'react'
 import {useObservable} from 'react-rx'
 import {type Observable} from 'rxjs'
